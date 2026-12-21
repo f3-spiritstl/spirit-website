@@ -1,55 +1,23 @@
-# Starlight Starter Kit: Basics
+# F3 Spirit of St. Louis website
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+This static site uses Astro and Starlight. Edit the Markdown and MDX pages in
+`src/content/docs/`. Store images used by those pages in `src/assets/` and
+files served as-is in `public/`.
 
-```
-npm create astro@latest -- --template starlight
-```
+Use Node 22.23.4 from `.nvmrc` or a newer supported Node release.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/starlight/tree/main/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/starlight/tree/main/examples/basics)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/withastro/starlight&create_from_path=examples/basics)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwithastro%2Fstarlight%2Ftree%2Fmain%2Fexamples%2Fbasics&project-name=my-starlight-docs&repository-name=my-starlight-docs)
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies from the committed lockfile |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Generate the static site in `dist/` |
+| `npm run preview` | Preview the generated site locally |
+| `npm audit` | Check the full dependency tree for known advisories |
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Cloudflare Pages reads the static response headers from `public/_headers`,
+which Astro copies into `dist/`. Use `npm exec -- wrangler pages dev dist`
+to verify the headers locally. Astro's own preview server serves the static
+pages without applying Cloudflare's header rules.
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   ├── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
-
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `node node_modules/astro/astro.js dev` | If you have issues running local dev|
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+The npm overrides under `svgo` keep its selector parser on a patched release.
+Review them when upgrading Astro or SVGO.

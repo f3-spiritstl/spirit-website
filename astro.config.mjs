@@ -46,7 +46,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Guides',
-					autogenerate: { directory: 'guides' },
+				items: [{ autogenerate: { directory: 'guides' } }],
 				},
 				{
 					label: 'Reference',
@@ -62,7 +62,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Resources',
-					autogenerate: { directory: 'resources' },
+				items: [{ autogenerate: { directory: 'resources' } }],
 				},
 			],
 		}),

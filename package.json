@@ -2,25 +2,30 @@
   "name": "spirit-website",
   "type": "module",
   "version": "0.0.1",
-  "engine": {
-    "node": ">=22.0.0"
-  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "npx astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "npx wrangler deploy",
-    "wdev": "node node_modules/astro/astro.js dev",
-    "wbuild": "node node_modules/astro/astro.js build"
+    "deploy": "npx wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.34.1",
-    "@zachleat/table-saw": "^1.0.6",
-    "astro": "^5.7.11",
-    "build": "^0.1.4",
-    "sharp": "^0.32.5",
-    "wrangler": "^4.12.0"
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.4",
+    "@zachleat/table-saw": "^1.1.1",
+    "astro": "^7.5.2"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }
